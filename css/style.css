@@ -30,14 +30,6 @@
     --f-logo: 800 2.5rem/100% 'Akira Expanded', sans-serif; /* 40px, Logo "AC Vision" */
     --f-nav: 800 1rem/100% 'Akira Expanded', sans-serif; /* 16px, Menüpunkte */
 }
-/* Darkmode: gilt, wenn der body die Klasse "dark" hat ====================================================================================*/
-.dark {
-    --bg-color: #17110b;
-    --surface: #271d14;
-    --text-color: #f1e7d6;
-    --text-muted: #b9a78f;
-    --primary: #e8794a;
-}
 
 /* ===== GRUNDEINSTELLUNGEN ======================================================================================= */
 body {
@@ -108,26 +100,17 @@ h3 {
     gap: var(--ga-medium);           /* 24px Abstand zwischen den Punkten */
     list-style: none;                /* Aufzählungspunkte entfernen */
 }
-/* Links im Menü und Theme-Knopf: gleiche Schrift */
-.topnav ul a,
-.theme-button {
+/* Links im Menü: Schrift */
+.topnav ul a {
     font: var(--f-nav);
     color: var(--text-color);
     text-decoration: none;
     text-transform: uppercase;
 }
 
-/* Theme-Knopf: Standard-Aussehen von Buttons (grauer Kasten) entfernen */
-.theme-button {
-    background: none;
-    border: none;
-    cursor: pointer;                 /* Mauszeiger wird zur Hand, damit man sieht: klickbar */
-}
-
 /* Hover = wenn die Maus darüber ist: Farbe wird orange */
 .topnav ul a:hover,
-.theme-button:hover,
-.logo:hover{
+.logo:hover {
     color: var(--primary);
 }
 
@@ -285,26 +268,6 @@ h3 {
     opacity: 1;
 }
 
-    footer {
-        display: flex;                   /* Copyright und Impressum-Link nebeneinander */
-        justify-content: space-between;  /* Copyright links, Impressum rechts */
-        align-items: center;             /* vertikal mittig */
-        background-color: var(--surface); /* dunkleres Beige als Fläche, wie im Figma */
-        padding: var(--ga-medium) var(--ga-large); /* innen: 24px oben/unten, 48px links/rechts */
-        margin-top: auto;                /* schiebt den Footer immer ganz nach unten (siehe Erklärung) */
-        font-size: 0.875rem;             /* 14px, kleiner als der Fliesstext */
-        color: var(--text-muted);        /* helleres Braun */
-    }
-    /* Impressum-Link: gleiche Farbe wie der Text, ohne Unterstrich */
-    footer a {
-        color: var(--text-muted);
-        text-decoration: none;
-    }
-
-    /* Beim Hover orange, wie in der Navigation */
-    footer a:hover {
-        color: var(--primary);
-    }
 
 /* ===== FOOTER ===== */
 footer {
@@ -405,4 +368,57 @@ footer a:hover {
 .contact-form button:hover {
     background-color: var(--primary);
     color: #ffffff;
+}
+/* ===== RESPONSIVE: TABLET (bis 1000px Breite) ===== */
+/* @media = diese Regeln gelten NUR, wenn die Bedingung stimmt */
+@media (max-width: 1000px) {
+
+    /* Karten: 2 statt 4 nebeneinander */
+    .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+
+/* ===== RESPONSIVE: HANDY (bis 640px Breite) ===== */
+@media (max-width: 640px) {
+
+    /* Variablen überschreiben: kleinere Abstände und Schriften.
+       Weil überall var(...) steht, wirkt das auf die ganze Seite auf einmal. */
+    :root {
+        --ga-large: 1.5rem;     /* 24px statt 48px */
+        --ga-medium: 1rem;      /* 16px statt 24px */
+
+        --f-h1: 800 2.75rem/100% 'Akira Expanded', sans-serif;  /* 44px statt 96px */
+        --f-h2: 800 2rem/100% 'Akira Expanded', sans-serif;     /* 32px statt 64px */
+        --f-body: 500 1rem/150% 'Manrope', sans-serif;          /* 16px statt 22px */
+        --f-logo: 800 1.5rem/100% 'Akira Expanded', sans-serif; /* 24px statt 40px */
+        --f-nav: 800 0.75rem/100% 'Akira Expanded', sans-serif; /* 12px statt 16px */
+    }
+
+    /* Navigation: Logo oben, Menüpunkte darunter (passt sonst nicht in eine Zeile) */
+    .topnav {
+        flex-direction: column;
+        gap: var(--ga-small);
+    }
+
+    /* Intro: Titel und Text untereinander statt nebeneinander */
+    .intro {
+        flex-direction: column;
+        padding: 3rem var(--ga-large);
+    }
+
+    .intro h1 {
+        font-size: 2.25rem;     /* 36px statt 70px */
+    }
+
+    /* Karten: nur noch eine Spalte */
+    .card-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Unterseiten: weniger Abstand oben */
+    .page {
+        padding: 3rem var(--ga-large);
+    }
 }

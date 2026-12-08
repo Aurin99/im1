@@ -22,12 +22,6 @@
     <ul>
         <!-- li = ein Listenpunkt (list item) -->
 
-        <!-- Theme-Knopf: ist ein button und kein Link, weil er nichts öffnet, sondern etwas auslöst -->
-        <!-- id = einmaliger Name, damit JavaScript genau diesen Knopf findet -->
-        <!-- aria-label = Beschreibung für Screenreader, was der Knopf macht -->
-        <li>
-            <button id="toggle-theme" class="theme-button" aria-label="Hell- und Dunkelmodus umschalten">Theme</button>
-        </li>
         <!-- class="active" = markiert die Seite, auf der man gerade ist (hier: Startseite) -->
         <li><a href="index.html" class="active">Home</a></li>
         <li><a href="about.html">About</a></li>
@@ -179,9 +173,5 @@
     <a href="impressum.html">Impressum</a>
 </footer>
 <!-- Ende Footer -->
-<!-- ===== JAVASCRIPT ===== -->
-<!-- Verbindet die Seite mit der JavaScript-Datei (für den Dark/Light-Mode-Knopf) -->
-<!-- defer = Script erst ausführen, wenn das ganze HTML geladen ist (sonst findet es den Knopf noch nicht) -->
-<script src="js/theme-toggle.js" defer></script>
 </body>
 </html>
