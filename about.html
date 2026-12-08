@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- HEAD: unsichtbarer Bereich mit Infos ÜBER die Seite -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!-- Jede Seite hat einen EIGENEN Titel (steht im Browser-Tab) -->
+    <title>about</title>
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ===== NAVIGATION (auf allen Seiten gleich, nur "active" wechselt) ===== -->
+<nav class="topnav">
+    <a href="index.html" class="logo">AC Vision</a>
+    <ul>
+        <li>
+            <button id="toggle-theme" class="theme-button" aria-label="Hell- und Dunkelmodus umschalten">Theme</button>
+        </li>
+        <!-- class="active" steht auf dieser Seite beim Link "About" -->
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="kontakt.html">Contact</a></li>
+    </ul>
+</nav>
+<!-- Ende Navigation -->
+
+<!-- ===== HAUPTINHALT ===== -->
+<!-- class="page" = gemeinsame Gestaltung für alle Unterseiten (About, Kontakt, Impressum) -->
+<main class="page">
+
+    <section>
+        <p class="kicker">Wer ich bin</p>
+        <h1>Über mich</h1>
+        <p>Ich heisse Aurin Camenisch, bin 24 Jahre alt und wohne im Kanton Uri. Ich verbringe meine Freizeit gerne in der Natur, bin viel unterwegs und stets offen, Neues zu entdecken.</p>
+        <p>Meine Leidenschaft für die Fotografie wurde auf einer Reise durch Zentral- und Südamerika erweckt. Momente und Geschichten aus aller Welt festzuhalten, wurde für mich zu mehr als einem Hobby.</p>
+        <p>Seit meiner Rückkehr darf ich fortlaufend in verschiedenen Bereichen der Fotografie und Videografie tätig sein. Mit viel Leidenschaft und Liebe zum Detail stehe ich hinter meiner Kamera, bereit, passende Momente festzuhalten.</p>
+    </section>
+
+    <section>
+        <!-- h2 = Zwischenüberschrift unter dem h1 -->
+        <h2>Mehr als eine Kamera</h2>
+        <p>Meine Sony A7 IV begleitet mich bei jedem Shoot. Sie ist für mich die ideale Hybridkamera, weil ich damit sowohl fotografieren als auch filmen kann. Genau diese Vielseitigkeit macht sie zur perfekten Kamera für meine Arbeit.</p>
+    </section>
+
+</main>
+<!-- Ende Hauptinhalt -->
+
+<!-- ===== FOOTER (auf allen Seiten gleich) ===== -->
+<footer>
+    <p>&copy; 2026 Aurin Camenisch, mmp26c1</p>
+    <a href="impressum.html">Impressum</a>
+</footer>
+<!-- Ende Footer -->
+
+<!-- JavaScript für den Theme-Knopf; defer = erst ausführen, wenn das HTML geladen ist -->
+<script src="js/theme-toggle.js" defer></script>
+</body>
+</html>

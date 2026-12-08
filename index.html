@@ -1,10 +1,187 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="de">
+<head> <!-- HEAD: unsichtbarer Bereich mit Infos ÜBER die Seite -->
+    <!-- Zeichensatz UTF-8: damit Umlaute wie ä, ö, ü richtig angezeigt werden -->
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!-- Titel: steht oben im Browser-Tab und bei Google -->
+    <title>SONY A7IV - AC VISION </title>
+    <!-- Verbindet diese HTML-Datei mit der CSS-Datei (Gestaltung) -->
+    <!-- href = Pfad zur Datei: im Ordner "css" die Datei "style.css" -->
+    <link rel="stylesheet" href="css/style.css"/>
 </head>
+<!-- ===== NAVIGATION ======================================================================================= -->
+<!-- nav = semantisches Tag für die Hauptnavigation der Seite -->
+<!-- class="topnav" = Name, damit wir die Leiste später im CSS gestalten können -->
 <body>
+<nav class="topnav">
+    <!-- Logo: ist ein Link zurück zur Startseite (so kennt man das von fast allen Websites) -->
+    <!-- a = Link, href = wohin der Link führt -->
+    <a href="index.html" class="logo">AC Vision</a>
+    <!-- ul = ungeordnete Liste (unordered list), weil die Menüpunkte eine Liste sind -->
+    <ul>
+        <!-- li = ein Listenpunkt (list item) -->
 
+        <!-- Theme-Knopf: ist ein button und kein Link, weil er nichts öffnet, sondern etwas auslöst -->
+        <!-- id = einmaliger Name, damit JavaScript genau diesen Knopf findet -->
+        <!-- aria-label = Beschreibung für Screenreader, was der Knopf macht -->
+        <li>
+            <button id="toggle-theme" class="theme-button" aria-label="Hell- und Dunkelmodus umschalten">Theme</button>
+        </li>
+        <!-- class="active" = markiert die Seite, auf der man gerade ist (hier: Startseite) -->
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="kontakt.html">Contact</a></li>
+    </ul>
+</nav>
+<!-- ===== HERO ======================================================================================= -->
+<!-- header = semantisches Tag für den Kopfbereich / Einstieg einer Seite -->
+<!-- "Hero" nennt man den grossen, auffälligen Bereich ganz oben -->
+<header class="hero">
+    <!-- Der grosse Hintergrund-Schriftzug "A7IV", 4x untereinander -->
+    <!-- aria-hidden="true" = Screenreader ignorieren das, sonst würden sie 4x "A7IV" vorlesen -->
+    <div class="hero-text" aria-hidden="true">
+        <!-- span = neutraler Container für Text (ohne Bedeutung, nur zum Gestalten) -->
+        <span>A7IV</span>
+        <!-- class="outline" = diese zwei bekommen später nur einen Umriss statt Füllung -->
+        <span class="outline">A7IV</span>
+        <span class="outline">A7IV</span>
+        <span>A7IV</span>
+    </div>
+    <!-- Das Kamerabild, liegt später per CSS über dem Schriftzug -->
+    <!-- src = Pfad zum Bild, alt = Beschreibung für Screenreader und falls das Bild nicht lädt -->
+    <img src="img/sonya7iv.png" alt="Sony Alpha 7 IV Kamera von vorne"/>
+</header>
+<!-- Ende Hero -->
+
+<!-- ===== HAUPTINHALT ======================================================================================= -->
+<!-- main = der wichtigste Inhalt der Seite, gibt es nur EINMAL pro Seite -->
+<main>
+
+    <!-- ===== INTRO ===== -->
+    <!-- section = ein thematischer Abschnitt (hier: Vorstellung der Kamera) -->
+    <section class="intro">
+        <!-- Linke Spalte: kleiner Vortitel und Haupttitel -->
+        <!-- div = neutraler Block, gruppiert die zwei Elemente, damit wir sie per CSS als "Spalte" anordnen können -->
+        <div class="intro-titel">
+            <!-- Kleiner oranger Text über dem Titel (nennt man "Kicker") -->
+            <p class="kicker">Die Kamera</p>
+            <!-- h1 = die wichtigste Überschrift der Seite, gibt es nur EINMAL pro Seite -->
+            <h1>Sony Alpha 7 IV</h1>
+        </div>
+        <!-- Rechte Spalte: der Beschreibungstext -->
+        <div class="intro-text">
+            <!-- p = paragraph (Absatz) -->
+            <p>Die A7 IV ist eine spiegellose Vollformatkamera von Sony, vorgestellt im Herbst 2021. Sie verbindet einen
+                33-Megapixel-Sensor mit starkem Autofokus und 4K-Video und ist damit ein echter Allrounder für Foto und
+                Film.</p>
+            <p>Für mich ist sie genau die richtige Balance: kompakt genug für unterwegs, leistungsfähig genug für alles,
+                was ich festhalten will.</p>
+        </div>
+
+    </section>
+    <!-- Ende Intro -->
+
+    <!-- Hier kommen im nächsten Teil die Karten hin -->
+
+    <!-- ===== ENTDECKE DIE KAMERA ======================================================================================= -->
+    <!-- zweiter Abschnitt der Startseite -->
+    <section class="discover">
+        <!-- h2 = Zwischenüberschrift (eine Stufe unter dem h1) -->
+        <h2>Entdecke die Kamera</h2>
+        <p>Fahr mit der Maus über die Bilder, um die Daten zu sehen.</p>
+        <!-- Kiste für alle vier Karten: wird später per CSS Grid zu 4 Spalten nebeneinander -->
+        <div class="card-grid">
+            <!-- ===== KARTE 1: SENSOR ===== -->
+            <!-- article = eigenständiger Inhalt, der auch alleine Sinn macht (wie eine Karte) -->
+            <article class="card">
+
+                <!-- Bild der Karte (blaue Zeichnung) -->
+                <img src="img/sensor.png" alt="Zeichnung des Kamerasensors"/>
+
+                <!-- Beschriftung unten auf der Karte: Nummer, Titel, Hinweis -->
+                <div class="card-label">
+                    <p class="number">01</p>
+                    <!-- h3 = Überschrift eine Stufe unter dem h2 -->
+                    <h3>Sensor</h3>
+                    <p>Hover für Daten</p>
+                </div>
+                <!-- Technische Daten: werden später per CSS versteckt und erst beim Hover gezeigt -->
+                <!-- ul = Liste, weil es eine Aufzählung von Daten ist -->
+                <ul class="card-data">
+                    <!-- span = markiert die kleine Beschriftung, damit wir sie im CSS anders gestalten können -->
+                    <li><span>Auflösung</span> 33 MP</li>
+                    <li><span>Format</span> Vollformat, BSI-CMOS</li>
+                    <li><span>ISO</span> 100 – 51 200</li>
+                    <li><span>Prozessor</span> BIONZ XR</li>
+                </ul>
+            </article>
+            <!-- Ende Karte 1 -->
+            <!-- ===== KARTE 2: AUTOFOKUS ===== -->
+            <article class="card">
+                <img src="img/autofokus.png" alt="Zeichnung der Autofokus-Messfelder"/>
+                <div class="card-label">
+                    <p class="number">02</p>
+                    <h3>Autofokus</h3>
+                    <p>Hover für Daten</p>
+                </div>
+                <ul class="card-data">
+                    <li><span>Messfelder</span> 759 Phasen-AF-Punkte</li>
+                    <li><span>Eye-AF</span> Mensch, Tier, Vogel</li>
+                    <li><span>Tracking</span> Echtzeit-Verfolgung</li>
+                    <li><span>Serienbild</span> 10 B/s</li>
+                </ul>
+            </article>
+
+            <!-- ===== KARTE 3: VIDEO ===== -->
+            <article class="card">
+                <img src="img/video.png" alt="Zeichnung der Kamerarückseite mit Display"/>
+                <div class="card-label">
+                    <p class="number">03</p>
+                    <h3>Video</h3>
+                    <p>Hover für Daten</p>
+                </div>
+                <ul class="card-data">
+                    <li><span>Auflösung</span> 4K bis 60p</li>
+                    <li><span>Farbtiefe</span> 10 Bit 4:2:2</li>
+                    <li><span>Profile</span> S-Log3, S-Cinetone</li>
+                    <li><span>Stabilisator</span> 5-Achsen</li>
+                </ul>
+            </article>
+
+            <!-- ===== KARTE 4: GEHÄUSE ===== -->
+            <article class="card">
+                <img src="img/gehaeuse.png" alt="Zeichnung des Kameragehäuses"/>
+                <div class="card-label">
+                    <p class="number">04</p>
+                    <h3>Gehäuse</h3>
+                    <p>Hover für Daten</p>
+                </div>
+                <ul class="card-data">
+                    <li><span>Gewicht</span> ca. 658 g</li>
+                    <li><span>Karten</span> 2× CFexpress A / SD</li>
+                    <li><span>Display</span> 3,0 Zoll Touch, schwenkbar</li>
+                    <li><span>Sucher</span> 3,68 Mio. Punkte</li>
+                </ul>
+            </article>
+        </div>
+        <!-- Ende card-grid -->
+    </section>
+    <!-- Ende Entdecke die Kamera -->
+</main>
+<!-- Ende Hauptinhalt -->
+<!-- ===== FOOTER ===== -->
+<!-- footer = semantisches Tag für den Fussbereich der Seite (Copyright, rechtliche Links) -->
+<footer>
+    <!-- &copy; = HTML-Code für das ©-Zeichen -->
+    <p>&copy; 2026 Aurin Camenisch, mmp26c1</p>
+    <!-- Link zum Impressum, wie im Figma unten rechts -->
+    <a href="impressum.html">Impressum</a>
+</footer>
+<!-- Ende Footer -->
+<!-- ===== JAVASCRIPT ===== -->
+<!-- Verbindet die Seite mit der JavaScript-Datei (für den Dark/Light-Mode-Knopf) -->
+<!-- defer = Script erst ausführen, wenn das ganze HTML geladen ist (sonst findet es den Knopf noch nicht) -->
+<script src="js/theme-toggle.js" defer></script>
 </body>
 </html>

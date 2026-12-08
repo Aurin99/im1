@@ -1,0 +1,19 @@
+/* RESET: Browser haben eigene Standard-Abstände (z.B. um Überschriften und den body).
+   Die setzen wir auf 0, damit wir alles selbst bestimmen können. */
+
+/* * = Universal-Selektor: gilt für ALLE Elemente */
+* {
+    margin: 0;              /* Aussenabstand weg */
+    padding: 0;             /* Innenabstand weg */
+    box-sizing: border-box; /* Breite inkl. Padding und Rahmen rechnen (einfacher zu planen) */
+}
+
+html {
+    scroll-behavior: smooth; /* weiches Scrollen, z.B. bei Sprungmarken */
+}
+
+body {
+    /* Schrift auf dem Mac feiner/schärfer darstellen */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}

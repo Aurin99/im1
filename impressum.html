@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <!-- HEAD: unsichtbarer Bereich mit Infos ÜBER die Seite -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <!-- Jede Seite hat einen EIGENEN Titel (steht im Browser-Tab) -->
+    <title>Impressum</title>
+    <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+
+<!-- ===== NAVIGATION (auf allen Seiten gleich, nur "active" wechselt) ===== -->
+<nav class="topnav">
+    <a href="index.html" class="logo">AC Vision</a>
+    <ul>
+        <li>
+            <button id="toggle-theme" class="theme-button" aria-label="Hell- und Dunkelmodus umschalten">Theme</button>
+        </li>
+        <!-- Impressum steht nicht in der Navigation, darum hat hier KEIN Link class="active" -->
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="kontakt.html">Contact</a></li>
+    </ul>
+</nav>
+<!-- Ende Navigation -->
+
+<!-- ===== HAUPTINHALT ===== -->
+<main class="page">
+
+    <p class="kicker">Rechtliches</p>
+    <h1>Impressum</h1>
+
+    <section>
+        <h2>Verantwortliche Instanz</h2>
+        <!-- br = Zeilenumbruch. Hier richtig, weil die Umbrüche zur Adresse gehören -->
+        <p>Aurin Camenisch<br>Welschdörfli 9<br>7000 Chur<br>Schweiz<br>E-Mail: acchvision@outlook.com</p>
+    </section>
+
+    <section>
+        <h2>Haftungsausschluss</h2>
+        <p>Der Verfasser übernimmt keine Verantwortung für die Richtigkeit, Genauigkeit, Aktualität, Zuverlässigkeit und Vollständigkeit der Informationen auf dieser Webseite. Haftungsansprüche gegen den Verfasser wegen Schäden materieller oder immaterieller Natur, die durch den Zugriff, die Nutzung oder Nichtnutzung der veröffentlichten Informationen, durch Missbrauch der Verbindung oder durch technische Störungen entstanden sind, werden ausgeschlossen.</p>
+    </section>
+
+    <section>
+        <h2>Haftung für Links</h2>
+        <p>Verweise und Links auf Webseiten Dritter liegen ausserhalb unseres Verantwortungsbereichs. Eine Haftung für solche Webseiten wird vollumfänglich abgelehnt. Der Zugang und die Nutzung solcher Webseiten erfolgen auf eigene Gefahr des Nutzers oder der Nutzerin.</p>
+    </section>
+
+    <section>
+        <h2>Urheberrecht</h2>
+        <p>Das Urheberrecht sowie alle anderen Rechte an den Inhalten, Bildern, Fotos und anderen Dateien auf der Webseite gehören ausschliesslich Acchvision oder den ausdrücklich benannten Rechtsinhabern. Jede Art der Vervielfältigung, Bearbeitung, Verbreitung und Verwertung ausserhalb der Grenzen des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung des jeweiligen Rechteinhabers.</p>
+    </section>
+
+</main>
+<!-- Ende Hauptinhalt -->
+
+<!-- ===== FOOTER (auf allen Seiten gleich) ===== -->
+<footer>
+    <p>&copy; 2026 Aurin Camenisch, mmp26c1</p>
+    <a href="impressum.html">Impressum</a>
+</footer>
+<!-- Ende Footer -->
+
+<!-- JavaScript für den Theme-Knopf; defer = erst ausführen, wenn das HTML geladen ist -->
+<script src="js/theme-toggle.js" defer></script>
+</body>
+</html>

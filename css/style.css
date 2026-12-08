@@ -1,0 +1,408 @@
+/* ===== ANDERE CSS-DATEIEN EINBINDEN ===== */
+/* @import holt den Inhalt einer anderen CSS-Datei hierher.
+   So bleibt alles ordentlich aufgeteilt, und im HTML braucht es nur EINEN Link. */
+@import "resets.css";
+@import "fonts.css";
+
+
+/* ===== VARIABLEN ======================================================================================= */
+/* :root = die oberste Ebene der Seite. Was hier steht, gilt überall. */
+/* Variablen beginnen mit -- und speichern einen Wert, den wir mehrfach brauchen. */
+:root {
+    /* Farben (aus meinem Figma) */
+    --bg-color: #f4ecdd; /* Hintergrund der Seite (helles Beige) */
+    --surface: #e8dcc8; /* Flächen wie Footer, Formularfelder (dunkleres Beige) */
+    --text-color: #3a2a1c; /* Haupttext (dunkles Braun) */
+    --text-muted: #766552; /* Nebentext (helleres Braun) */
+    --primary: #b94f24; /* Akzentfarbe (Orange), z.B. für Kicker */
+
+    /* Abstände (rem = relativ zur Grundschriftgrösse, 1rem = 16px) */
+    --ga-large: 3rem; /* 48px, z.B. Rand links/rechts */
+    --ga-medium: 1.5rem; /* 24px */
+    --ga-small: 0.5rem; /* 8px */
+
+    /* NEU: Schriften (Schnitt / Grösse / Zeilenhöhe / Schriftart) */
+    --f-h1: 800 6rem/100% 'Akira Expanded', sans-serif; /* 96px, Haupttitel */
+    --f-h2: 800 4rem/100% 'Akira Expanded', sans-serif; /* 64px, Zwischentitel */
+    --f-h3: 800 1.5rem/110% 'Akira Expanded', sans-serif; /* 24px, Kartentitel */
+    --f-body: 500 1.375rem/150% 'Manrope', sans-serif; /* 22px, Fliesstext */
+    --f-small: 700 0.75rem/100% 'Manrope', sans-serif; /* 12px, Kicker */
+    --f-logo: 800 2.5rem/100% 'Akira Expanded', sans-serif; /* 40px, Logo "AC Vision" */
+    --f-nav: 800 1rem/100% 'Akira Expanded', sans-serif; /* 16px, Menüpunkte */
+}
+/* Darkmode: gilt, wenn der body die Klasse "dark" hat ====================================================================================*/
+.dark {
+    --bg-color: #17110b;
+    --surface: #271d14;
+    --text-color: #f1e7d6;
+    --text-muted: #b9a78f;
+    --primary: #e8794a;
+}
+
+/* ===== GRUNDEINSTELLUNGEN ======================================================================================= */
+body {
+    /* var(--name) = den Wert der Variable einsetzen */
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font: var(--f-body); /* NEU: Grundschrift für die ganze Seite (Manrope) */
+
+    /* Footer immer ganz unten: body als Flex-Spalte, mindestens so hoch wie der Bildschirm */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh; /* vh = viewport height, 100vh = ganze Bildschirmhöhe */
+}
+
+/* Bilder nie breiter als ihr Platz (sonst ragen grosse Bilder über den Rand) */
+img {
+    max-width: 100%;
+    display: block; /* entfernt kleine Lücke unter Bildern */
+}
+
+/* ===== NEU: TYPOGRAFIE ======================================================================================= */
+
+/* Überschriften in Akira Expanded, alles in Grossbuchstaben */
+h1 {
+    font: var(--f-h1);
+    text-transform: uppercase; /* Uppercase acht alles zu grossbuchstaben auch wenn im HTML es kleingeschrieben ist.*/
+}
+
+h2 {
+    font: var(--f-h2);
+    text-transform: uppercase;
+}
+
+h3 {
+    font: var(--f-h3);
+    text-transform: uppercase;
+}
+
+/* Kicker = kleiner oranger Vortitel (z.B. "Die Kamera") */
+.kicker {
+    font: var(--f-small);
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em; /* Buchstaben etwas auseinander, wie im Figma */
+    margin-bottom: var(--ga-medium);
+}
+
+/* ===== NAVIGATION ========================================================================================== */
+
+/* Die ganze Leiste */
+.topnav {
+    display: flex;                   /* Kinder (Logo + Liste) nebeneinander statt untereinander */
+    justify-content: space-between;  /* Logo ganz links, Liste ganz rechts, Platz dazwischen */
+    align-items: center;             /* beide vertikal mittig ausrichten */
+    padding: var(--ga-medium) var(--ga-large); /* Innenabstand: 24px oben/unten, 48px links/rechts */
+}
+/* Logo "AC Vision" */
+.logo {
+    font: var(--f-logo);
+    color: var(--text-color); /* braun statt blau (Links sind standardmässig blau) */
+    text-decoration: none; /* Unterstrich von Links entfernen */
+    text-transform: uppercase;
+}
+/* Die Liste mit den Menüpunkten */
+.topnav ul {
+    display: flex;                   /* Menüpunkte nebeneinander */
+    align-items: center;
+    gap: var(--ga-medium);           /* 24px Abstand zwischen den Punkten */
+    list-style: none;                /* Aufzählungspunkte entfernen */
+}
+/* Links im Menü und Theme-Knopf: gleiche Schrift */
+.topnav ul a,
+.theme-button {
+    font: var(--f-nav);
+    color: var(--text-color);
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+/* Theme-Knopf: Standard-Aussehen von Buttons (grauer Kasten) entfernen */
+.theme-button {
+    background: none;
+    border: none;
+    cursor: pointer;                 /* Mauszeiger wird zur Hand, damit man sieht: klickbar */
+}
+
+/* Hover = wenn die Maus darüber ist: Farbe wird orange */
+.topnav ul a:hover,
+.theme-button:hover,
+.logo:hover{
+    color: var(--primary);
+}
+
+/* Aktive Seite: oranger Strich darunter */
+.topnav a.active {
+    border-bottom: 2px solid var(--primary);
+}
+/* ===== HERO ===== */
+
+/* ========= Der ganze Hero-Bereich =================================================================================*/
+.hero {
+    position: relative;      /* wird zum Bezugspunkt für das Kamerabild (siehe unten) */
+    padding: var(--ga-large) var(--ga-large) 0;  /* oben 48px, links/rechts 48px, unten 0 */
+    overflow: hidden;        /* was über den Rand ragt, wird abgeschnitten */
+}
+/* Die Kiste mit den 4x "A7IV": untereinander und zentriert */
+.hero-text {
+    display: flex;
+    flex-direction: column; /* Flexbox, aber UNTEREINANDER statt nebeneinander */
+    align-items: center; /* horizontal zentriert */
+}
+/* Jedes einzelne "A7IV" */
+.hero-text span {
+    font-family: 'Akira Expanded', sans-serif;
+    font-weight: 800;
+    font-size: 30vw;         /* vw = % der Bildschirmbreite, Schrift wächst mit dem Fenster mit */
+    line-height: 0.85;       /* Zeilen enger zusammen, damit sie sich fast berühren */
+    color: var(--text-color);
+}
+/* Die zwei mittleren "A7IV": nur Umriss, keine Füllung */
+.hero-text .outline {
+    color: transparent;                        /* Füllung unsichtbar */
+    -webkit-text-stroke: 1px var(--text-color); /* dünne Umrandung in Textfarbe */
+}
+/* Das Kamerabild: liegt ÜBER dem Schriftzug, genau in der Mitte */
+.hero img {
+    position: absolute;      /* aus dem normalen Fluss gelöst, frei positionierbar */
+    top: 56%;                /* obere Kante auf halbe Höhe des Heros */
+    left: 50%;               /* linke Kante auf halbe Breite */
+    transform: translate(-50%, -50%); /* um die eigene halbe Grösse zurückschieben = genau zentriert */
+    width: 75%;              /* Bild 85% so breit wie der Hero */
+}
+/* ===== INTRO ========================================================================================================================= */
+
+/* Der ganze Intro-Bereich: zwei Spalten nebeneinander */
+.intro {
+    display: flex;                  /* die zwei divs (Titel + Text) nebeneinander */
+    justify-content: space-between; /* Titel ganz links, Text ganz rechts */
+    gap: var(--ga-large);           /* mindestens 48px Abstand zwischen den Spalten */
+    padding: 7.5rem var(--ga-large); /* 120px oben/unten (wie im Figma), 48px links/rechts */
+}
+/* Beide Spalten teilen sich den Platz gleichmässig */
+.intro-titel,
+.intro-text {
+    flex: 1;                        /* jede Spalte bekommt gleich viel Platz (je die Hälfte) */
+}
+/* Rechte Spalte: nicht zu breit, damit der Text angenehm lesbar bleibt */
+.intro-text {
+    max-width: 38.75rem;            /* höchstens 620px breit (wie im Figma) */
+}
+/* Der Titel im Intro ist etwas kleiner als ein normales h1 */
+.intro h1 {
+    font-size: 4.375rem;            /* 70px statt 96px (überschreibt die Grösse aus der h1-Regel) */
+}
+/* Die Absätze rechts: hellere Textfarbe und Abstand zwischen den Absätzen */
+.intro-text p {
+    color: var(--text-muted);       /* helleres Braun für Fliesstext (wie im Figma) */
+    margin-bottom: var(--ga-medium); /* 24px Abstand nach jedem Absatz */
+}
+
+/* =========================================== ENTDECKE DIE KAMERA =================================================================================================================================================== */
+/* Der ganze Abschnitt: Abstand links/rechts und unten */
+.discover {
+    padding: 0 var(--ga-large) var(--ga-large);  /* oben 0, links/rechts 48px, unten 48px */
+}
+/* Kleiner Abstand unter der Überschrift "Entdecke die Kamera" */
+.discover h2 {
+    margin-bottom: var(--ga-small);
+}
+/* ===== KARTEN-RASTER (GRID) ===== */
+.card-grid {
+    display: grid;                          /* Raster statt Flexbox */
+    grid-template-columns: repeat(4, 1fr);  /* 4 gleich breite Spalten */
+    gap: var(--ga-medium);                  /* 24px Abstand zwischen den Karten */
+    margin-top: var(--ga-large);            /* 48px Abstand nach oben zum Text */
+}
+/* ============================== EINZELNE KARTE ================================================================================ */
+.card {
+    position: relative;          /* Bezugspunkt für Beschriftung und Datenfeld (die liegen darüber) */
+    aspect-ratio: 331 / 457;     /* Seitenverhältnis wie im Figma (Hochformat) */
+    border-radius: 1.5rem;       /* abgerundete Ecken, 24px */
+    overflow: hidden;            /* Bild an den runden Ecken abschneiden */
+}
+/* Bild füllt die ganze Karte */
+.card img {
+    width: 110%;
+    height: 110%;
+    object-fit: cover;           /* Bild füllt die Fläche, ohne verzerrt zu werden (Rand wird abgeschnitten) */
+}
+/* Beschriftung unten links auf dem Bild */
+.card-label {
+    position: absolute;          /* liegt über dem Bild */
+    left: var(--ga-medium);      /* 24px vom linken Rand */
+    bottom: var(--ga-medium);    /* 24px vom unteren Rand */
+    color: #ffffff;              /* weisse Schrift auf dem dunklen Bild */
+}
+/* "Hover für Daten": kleine Schrift */
+.card-label p {
+    font-size: 0.75rem;          /* 12px */
+}
+/* Nummer "01", "02" …: orange und klein */
+.card-label .number {
+    font: var(--f-small);
+    color: var(--primary);
+}
+.card-label h3 {
+    margin: var(--ga-small) 0;
+}
+/* ===== DATENFELD (erscheint beim Hover) ===== */
+.card-data {
+    position: absolute;          /* liegt über dem ganzen Bild */
+    top: 0;
+    left: 0;
+    width: 100%;                 /* so gross wie die ganze Karte */
+    height: 100%;
+    background-color: var(--surface);   /* beige Fläche wie im Figma */
+    padding: var(--ga-medium);
+    list-style: none;            /* Aufzählungspunkte weg */
+
+    display: flex;               /* Daten untereinander, vertikal zentriert */
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--ga-medium);
+
+    opacity: 0;                  /* UNSICHTBAR (0 = durchsichtig, 1 = voll sichtbar) */
+    transition: opacity 0.3s ease; /* Änderung der Sichtbarkeit dauert 0.3 Sekunden (weiches Einblenden) */
+}
+/* Die Werte (z.B. "33 MP") */
+.card-data li {
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+/* Die kleinen Beschriftungen (z.B. "AUFLÖSUNG") über den Werten */
+.card-data span {
+    display: block;              /* eigene Zeile, damit der Wert darunter steht */
+    font-size: 0.625rem;         /* 10px */
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+/* DER HOVER-EFFEKT: Maus über der Karte → Datenfeld wird sichtbar */
+.card:hover .card-data {
+    opacity: 1;
+}
+
+    footer {
+        display: flex;                   /* Copyright und Impressum-Link nebeneinander */
+        justify-content: space-between;  /* Copyright links, Impressum rechts */
+        align-items: center;             /* vertikal mittig */
+        background-color: var(--surface); /* dunkleres Beige als Fläche, wie im Figma */
+        padding: var(--ga-medium) var(--ga-large); /* innen: 24px oben/unten, 48px links/rechts */
+        margin-top: auto;                /* schiebt den Footer immer ganz nach unten (siehe Erklärung) */
+        font-size: 0.875rem;             /* 14px, kleiner als der Fliesstext */
+        color: var(--text-muted);        /* helleres Braun */
+    }
+    /* Impressum-Link: gleiche Farbe wie der Text, ohne Unterstrich */
+    footer a {
+        color: var(--text-muted);
+        text-decoration: none;
+    }
+
+    /* Beim Hover orange, wie in der Navigation */
+    footer a:hover {
+        color: var(--primary);
+    }
+
+/* ===== FOOTER ===== */
+footer {
+    display: flex;                   /* Copyright und Impressum-Link nebeneinander */
+    justify-content: space-between;  /* Copyright links, Impressum rechts */
+    align-items: center;             /* vertikal mittig */
+    background-color: var(--surface); /* dunkleres Beige als Fläche, wie im Figma */
+    padding: var(--ga-medium) var(--ga-large); /* innen: 24px oben/unten, 48px links/rechts */
+    margin-top: auto;                /* schiebt den Footer immer ganz nach unten */
+    font-size: 0.875rem;             /* 14px, kleiner als der Fliesstext */
+    color: var(--text-muted);        /* helleres Braun */
+}
+
+/* Impressum-Link: gleiche Farbe wie der Text, ohne Unterstrich */
+footer a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+/* Beim Hover orange, wie in der Navigation */
+footer a:hover {
+    color: var(--primary);
+}
+
+
+/* ===== UNTERSEITEN (About, Kontakt, Impressum) ===== */
+/* Alle drei Unterseiten haben <main class="page">, darum gilt das für alle gleichzeitig */
+.page {
+    padding: 5rem var(--ga-large);   /* 80px oben/unten, 48px links/rechts */
+}
+
+.page h1 {
+    margin-bottom: var(--ga-large);  /* Abstand unter dem grossen Titel */
+}
+
+/* Zwischentitel auf Unterseiten kleiner als das normale h2 (überschreibt die h2-Regel) */
+.page h2 {
+    font: var(--f-h3);
+    text-transform: uppercase;
+    margin: var(--ga-large) 0 var(--ga-small);
+}
+
+/* Fliesstext: nicht zu breit (Lesbarkeit) und helleres Braun */
+.page p {
+    max-width: 45rem;
+    color: var(--text-muted);
+    margin-bottom: var(--ga-medium);
+}
+
+
+/* ===== KONTAKTFORMULAR ===== */
+.contact-form {
+    display: flex;
+    flex-direction: column;          /* Beschriftungen und Felder untereinander */
+    gap: var(--ga-small);            /* 8px Abstand zwischen den Elementen */
+    max-width: 47.5rem;              /* höchstens 760px breit (wie im Figma) */
+}
+
+/* Beschriftungen: klein, Grossbuchstaben, wie die Kicker */
+.contact-form label {
+    font: var(--f-small);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: var(--ga-medium);
+}
+
+/* Eingabefelder: beige Fläche wie im Figma */
+.contact-form input,
+.contact-form textarea {
+    font: inherit;                   /* Formularfelder erben die Schrift sonst NICHT automatisch */
+    font-size: 1rem;
+    padding: var(--ga-medium);
+    background-color: var(--surface);
+    color: var(--text-color);
+    border: 1px solid var(--surface);
+    border-radius: 0.25rem;
+}
+
+/* Textfeld nur in der Höhe veränderbar */
+.contact-form textarea {
+    min-height: 12rem;
+    resize: vertical;
+}
+
+/* Senden-Knopf */
+.contact-form button {
+    align-self: flex-start;          /* nicht über die ganze Breite, sondern nur so breit wie nötig */
+    margin-top: var(--ga-medium);
+    padding: 1rem 2.5rem;
+    font: var(--f-small);
+    background-color: var(--surface);
+    color: var(--text-color);
+    border: none;
+    border-radius: 0.25rem;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+}
