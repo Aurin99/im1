@@ -108,8 +108,19 @@ h3 {
     text-transform: uppercase;
 }
 
+/* Theme-Knopf: gleiche Schrift wie die Links, Standard-Aussehen von Buttons entfernen */
+.theme-button {
+    font: var(--f-nav);
+    color: var(--text-color);
+    text-transform: uppercase;
+    background: none;        /* grauer Hintergrund weg */
+    border: none;            /* Rahmen weg */
+    cursor: pointer;         /* Hand-Zeiger: man sieht, dass man klicken kann */
+}
+
 /* Hover = wenn die Maus darüber ist: Farbe wird orange */
 .topnav ul a:hover,
+.theme-button:hover,
 .logo:hover {
     color: var(--primary);
 }
