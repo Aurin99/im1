@@ -1,14 +1,14 @@
-/* ===== SCHRIFT 1: MANROPE (von Google Fonts) ===== */
-/* Holt die Schrift direkt aus dem Internet von Google */
+/* ==================== SCHRIFT 1: MANROPE ==================== */
+/* über eine URL von Google Fonts */
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap');
 
 
-/* ===== SCHRIFT 2: AKIRA EXPANDED (eigene Datei im Ordner fonts) ===== */
-/* @font-face = wir sagen dem Browser, wie die Schrift heisst und wo die Datei liegt */
+/* ==================== SCHRIFT 2: AKIRA EXPANDED ==================== */
+/* eigene Datei mit @font-face: Name festlegen und Pfad angeben (../ = einen Ordner nach oben) */
 @font-face {
-    font-family: 'Akira Expanded';                              /* Name, mit dem wir die Schrift im CSS benutzen */
-    src: url('../fonts/akira-expanded.ttf') format('truetype'); /* Pfad zur Datei ( ../ = einen Ordner nach oben ) */
-    font-weight: 800;                                           /* Strichstärke dieser Datei (Super Bold) */
+    font-family: 'Akira Expanded';
+    src: url('../fonts/akira-expanded.ttf') format('truetype');
+    font-weight: 800;
     font-style: normal;
-    font-display: swap;                                         /* zuerst Ersatzschrift zeigen, bis Akira geladen ist */
+    font-display: swap;
 }

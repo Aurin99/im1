@@ -1,30 +1,28 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <!-- HEAD: unsichtbarer Bereich mit Infos ÜBER die Seite -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <!-- Jede Seite hat einen EIGENEN Titel (steht im Browser-Tab) -->
-    <title>Impressum</title>
-    <link rel="stylesheet" href="css/style.css"/>
+    <!-- viewport: Handy nimmt die echte Bildschirmbreite (nötig für Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impressum – AC Vision</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- ===== NAVIGATION (auf allen Seiten gleich, nur "active" wechselt) ===== -->
+<!-- ==================== NAVIGATION ==================== -->
 <nav class="topnav">
     <a href="index.html" class="logo">AC Vision</a>
     <ul>
-        <!-- Impressum steht nicht in der Navigation, darum hat hier KEIN Link class="active" -->
-        <!-- Theme-Knopf: button, weil er später etwas auslöst und nirgends hinführt (noch ohne Funktion, Darkmode kommt später) -->
+        <!-- button statt Link: löst später den Darkmode aus, führt nirgends hin (noch ohne Funktion) -->
         <li><button class="theme-button" aria-label="Hell- und Dunkelmodus umschalten">Theme</button></li>
+        <!-- class="active" = markiert die aktuelle Seite -->
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="kontakt.html">Contact</a></li>
     </ul>
 </nav>
-<!-- Ende Navigation -->
 
-<!-- ===== HAUPTINHALT ===== -->
+<!-- ==================== INHALT ==================== -->
 <main class="page">
 
     <p class="kicker">Rechtliches</p>
@@ -32,7 +30,6 @@
 
     <section>
         <h2>Verantwortliche Instanz</h2>
-        <!-- br = Zeilenumbruch. Hier richtig, weil die Umbrüche zur Adresse gehören -->
         <p>Aurin Camenisch<br>Welschdörfli 9<br>7000 Chur<br>Schweiz<br>E-Mail: acchvision@outlook.com</p>
     </section>
 
@@ -52,14 +49,12 @@
     </section>
 
 </main>
-<!-- Ende Hauptinhalt -->
 
-<!-- ===== FOOTER (auf allen Seiten gleich) ===== -->
+<!-- ==================== FOOTER ==================== -->
 <footer>
     <p>&copy; 2026 Aurin Camenisch, mmp26c1</p>
     <a href="impressum.html">Impressum</a>
 </footer>
-<!-- Ende Footer -->
 
 </body>
 </html>

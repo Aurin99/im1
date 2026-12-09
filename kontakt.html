@@ -1,77 +1,39 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-    <!-- HEAD: unsichtbarer Bereich mit Infos ÜBER die Seite -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <!-- Jede Seite hat einen EIGENEN Titel (steht im Browser-Tab) -->
-    <title>Kontakt</title>
-    <link rel="stylesheet" href="css/style.css"/>
+    <!-- viewport: Handy nimmt die echte Bildschirmbreite (nötig für Responsive) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontakt – AC Vision</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-<!-- ===== NAVIGATION (auf allen Seiten gleich, nur "active" wechselt) ===== -->
+<!-- ==================== NAVIGATION ==================== -->
 <nav class="topnav">
     <a href="index.html" class="logo">AC Vision</a>
     <ul>
-        <!-- Theme-Knopf: button, weil er später etwas auslöst und nirgends hinführt (noch ohne Funktion, Darkmode kommt später) -->
+        <!-- button statt Link: löst später den Darkmode aus, führt nirgends hin (noch ohne Funktion) -->
         <li><button class="theme-button" aria-label="Hell- und Dunkelmodus umschalten">Theme</button></li>
-        <!-- class="active" steht auf dieser Seite beim Link "Contact" -->
+        <!-- class="active" = markiert die aktuelle Seite -->
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="kontakt.html" class="active">Contact</a></li>
     </ul>
 </nav>
-<!-- Ende Navigation -->
 
-<!-- ===== HAUPTINHALT ===== -->
+<!-- ==================== INHALT ==================== -->
 <main class="page">
-
     <p class="kicker">Schreib mir</p>
     <h1>Kontakt</h1>
-    <!-- VORERST AUSGEBLENDET: Text und Kontaktformular.
-         Für die Abgabe am 8. Januar braucht es das Formular wieder (Pflicht in der Aufgabe).
-         Zum Einblenden: diese Kommentar-Klammer oben und unten entfernen.
-    <p>Fragen zur Kamera, Lust auf Fotos oder einfach Hallo sagen? Schreib mir eine Nachricht, ich melde mich so schnell wie möglich.</p>
-
-    <! -- ===== KONTAKTFORMULAR ===== -- >
-    <! -- form = Formular. action = wohin die Daten geschickt würden ("#" = nirgends, das Formular muss nicht funktionieren)
-         method = wie sie geschickt würden (post = unsichtbar im Hintergrund, nicht in der URL) -- >
-    <form class="contact-form" action="#" method="post">
-
-        <! -- label = Beschriftung. for="name" verbindet sie mit dem Feld, das id="name" hat
-             (Klick auf die Beschriftung setzt den Cursor ins Feld, Screenreader lesen sie vor) -- >
-        <label for="name">Name</label>
-        <! -- input type="text" = einzeiliges Textfeld
-             name = Name, unter dem der Wert an den Server geschickt würde
-             placeholder = grauer Beispieltext (ersetzt KEIN label)
-             required = Pflichtfeld, der Browser lässt nicht leer absenden -- >
-        <input type="text" id="name" name="name" placeholder="Dein Name" required>
-
-        <label for="email">E-Mail</label>
-        <! -- type="email" = Browser prüft das Format (@) und zeigt am Handy eine Tastatur mit @ -- >
-        <input type="email" id="email" name="email" placeholder="deine@mail.ch" required>
-
-        <label for="nachricht">Nachricht</label>
-        <! -- textarea = mehrzeiliges Textfeld (hat ein schliessendes Tag, anders als input) -- >
-        <textarea id="nachricht" name="nachricht" rows="6" placeholder="Deine Nachricht …" required></textarea>
-
-        <! -- button type="submit" = schickt das Formular ab -- >
-        <button type="submit">Senden &rarr;</button>
-
-    </form>
-    <! -- Ende Kontaktformular -- >
-    ENDE AUSGEBLENDET -->
-
+    <!-- Das Kontaktformular kommt bis zur Abgabe am 8. Januar wieder hierhin (Pflicht in der Aufgabe) -->
 </main>
-<!-- Ende Hauptinhalt -->
 
-<!-- ===== FOOTER (auf allen Seiten gleich) ===== -->
+<!-- ==================== FOOTER ==================== -->
 <footer>
     <p>&copy; 2026 Aurin Camenisch, mmp26c1</p>
     <a href="impressum.html">Impressum</a>
 </footer>
-<!-- Ende Footer -->
 
 </body>
 </html>
